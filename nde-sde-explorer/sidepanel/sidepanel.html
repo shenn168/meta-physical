@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDE/SDE Explorer</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="panel-container">
+
+    <header class="panel-header">
+      <h1 class="logo">✦ NDE/SDE Explorer</h1>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle theme">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav">
+      <button class="tab active" data-tab="search">🔍 Search</button>
+      <button class="tab" data-tab="explore">🧭 Explore</button>
+      <button class="tab" data-tab="collection">📁 Collection</button>
+      <button class="tab" data-tab="export">📤 Export</button>
+    </nav>
+
+    <!-- SEARCH TAB -->
+    <section id="tab-search" class="tab-content active">
+      <div class="search-bar">
+        <input type="text" id="mainSearch" placeholder="Search experiences..." />
+        <button id="mainSearchBtn" class="btn-primary">Search</button>
+      </div>
+
+      <div class="filters-panel">
+        <h3 class="filters-title" id="filtersToggle">▸ Advanced Filters</h3>
+        <div class="filters-body collapsed" id="filtersBody">
+          <div class="filter-group">
+            <label>Experience Type</label>
+            <select id="filterType">
+              <option value="all">All Types</option>
+              <option value="nde">Near-Death Experience</option>
+              <option value="sde">Shared Death Experience</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Source</label>
+            <select id="filterSource">
+              <option value="all">All Sources</option>
+              <option value="nderf">NDERF</option>
+              <option value="iands">IANDS</option>
+              <option value="shared-crossing">Shared Crossing</option>
+              <option value="pubmed">PubMed</option>
+              <option value="uva-dops">UVA DOPS</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Greyson Scale Score</label>
+            <div class="range-wrapper">
+              <input type="range" id="greysonMin" min="0" max="32" value="0" />
+              <input type="range" id="greysonMax" min="0" max="32" value="32" />
+              <span class="range-label" id="greysonLabel">0 – 32</span>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Themes</label>
+            <div class="theme-tags" id="themeTags">
+              <button class="chip-filter" data-tag="light">Light</button>
+              <button class="chip-filter" data-tag="tunnel">Tunnel</button>
+              <button class="chip-filter" data-tag="obe">OBE</button>
+              <button class="chip-filter" data-tag="life-review">Life Review</button>
+              <button class="chip-filter" data-tag="deceased-relatives">Deceased Relatives</button>
+              <button class="chip-filter" data-tag="boundary">Boundary</button>
+              <button class="chip-filter" data-tag="peace">Peace</button>
+              <button class="chip-filter" data-tag="fear">Fear/Distressing</button>
+              <button class="chip-filter" data-tag="beings">Beings of Light</button>
+              <button class="chip-filter" data-tag="music">Music/Sounds</button>
+              <button class="chip-filter" data-tag="time-distortion">Time Distortion</button>
+              <button class="chip-filter" data-tag="knowledge">Enhanced Knowledge</button>
+            </div>
+          </div>
+          <button id="applyFilters" class="btn-primary" style="width:100%;">Apply Filters</button>
+        </div>
+      </div>
+
+      <div id="searchResults" class="results-list">
+        <p class="placeholder-text">Use search and filters to find experiences.</p>
+      </div>
+    </section>
+
+    <!-- EXPLORE TAB -->
+    <section id="tab-explore" class="tab-content">
+      <div class="daily-insight-card" id="dailyInsight">
+        <h3>💡 Daily Insight</h3>
+        <p class="insight-text">Loading...</p>
+        <span class="insight-source"></span>
+      </div>
+
+      <h3 class="section-title">Explore by Theme</h3>
+      <div class="theme-grid" id="themeGrid">
+        <div class="theme-tile" data-tag="light"><span class="tile-icon">✨</span><span class="tile-label">Light</span></div>
+        <div class="theme-tile" data-tag="tunnel"><span class="tile-icon">🕳️</span><span class="tile-label">Tunnel</span></div>
+        <div class="theme-tile" data-tag="obe"><span class="tile-icon">👻</span><span class="tile-label">OBE</span></div>
+        <div class="theme-tile" data-tag="life-review"><span class="tile-icon">🎬</span><span class="tile-label">Life Review</span></div>
+        <div class="theme-tile" data-tag="deceased-relatives"><span class="tile-icon">👥</span><span class="tile-label">Deceased Relatives</span></div>
+        <div class="theme-tile" data-tag="boundary"><span class="tile-icon">🚧</span><span class="tile-label">Boundary</span></div>
+        <div class="theme-tile" data-tag="peace"><span class="tile-icon">🕊️</span><span class="tile-label">Peace</span></div>
+        <div class="theme-tile" data-tag="beings"><span class="tile-icon">👼</span><span class="tile-label">Beings of Light</span></div>
+        <div class="theme-tile" data-tag="music"><span class="tile-icon">🎵</span><span class="tile-label">Music / Sounds</span></div>
+        <div class="theme-tile" data-tag="fear"><span class="tile-icon">😰</span><span class="tile-label">Distressing</span></div>
+        <div class="theme-tile" data-tag="time-distortion"><span class="tile-icon">⏳</span><span class="tile-label">Time Distortion</span></div>
+        <div class="theme-tile" data-tag="knowledge"><span class="tile-icon">🧠</span><span class="tile-label">Enhanced Knowledge</span></div>
+      </div>
+
+      <h3 class="section-title">📊 Aggregate Statistics</h3>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><span class="stat-value" id="statTotal">—</span><span class="stat-label">Total Experiences</span></div>
+        <div class="stat-card"><span class="stat-value" id="statNDE">—</span><span class="stat-label">NDEs</span></div>
+        <div class="stat-card"><span class="stat-value" id="statSDE">—</span><span class="stat-label">SDEs</span></div>
+        <div class="stat-card"><span class="stat-value" id="statAvgGreyson">—</span><span class="stat-label">Avg Greyson Score</span></div>
+      </div>
+    </section>
+
+    <!-- COLLECTION TAB -->
+    <section id="tab-collection" class="tab-content">
+      <div class="collection-header">
+        <h3>📁 My Collection</h3>
+        <span class="collection-count" id="collectionCount">0 saved</span>
+      </div>
+      <div id="collectionList" class="results-list">
+        <p class="placeholder-text">Bookmark experiences to see them here.</p>
+      </div>
+    </section>
+
+    <!-- EXPORT TAB -->
+    <section id="tab-export" class="tab-content">
+      <h3 class="section-title">📤 Export Data</h3>
+      <p class="export-description">Export your bookmarked collection and annotations for research.</p>
+      <div class="export-options">
+        <div class="export-option">
+          <h4>CSV Export</h4>
+          <p>Structured data with all fields, tags, scores, and annotations.</p>
+          <button id="exportCSV" class="btn-primary">Export as CSV</button>
+        </div>
+        <div class="export-option">
+          <h4>JSON Export</h4>
+          <p>Full data export including metadata for programmatic use.</p>
+          <button id="exportJSON" class="btn-primary">Export as JSON</button>
+        </div>
+        <div class="export-option">
+          <h4>Markdown Export</h4>
+          <p>Human-readable format with annotations, suitable for reports.</p>
+          <button id="exportMD" class="btn-primary">Export as Markdown</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNOTATION MODAL -->
+    <div id="annotationModal" class="modal hidden">
+      <div class="modal-backdrop" id="annotationBackdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>📝 Annotate Experience</h3>
+          <button class="btn-icon modal-close" id="closeAnnotation">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="annotation-excerpt" id="annotationExcerpt"></p>
+          <textarea id="annotationText" placeholder="Add your research notes, observations, or analysis..." rows="6"></textarea>
+          <div class="annotation-tags">
+            <label>Custom Tags (comma-separated)</label>
+            <input type="text" id="annotationTags" placeholder="e.g., cardiac, pediatric, veridical" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="saveAnnotation" class="btn-primary">Save Annotation</button>
+          <button id="cancelAnnotation" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div id="detailModal" class="modal hidden">
+      <div class="modal-backdrop" id="detailBackdrop"></div>
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3 id="detailTitle">Experience Detail</h3>
+          <button class="btn-icon modal-close" id="closeDetail">✕</button>
+        </div>
+        <div class="modal-body" id="detailBody"></div>
+        <div class="modal-footer">
+          <button class="btn-primary" id="detailSimilar">🔍 Find Similar</button>
+          <button class="btn-primary" id="detailAnnotate">📝 Annotate</button>
+          <button class="btn-secondary" id="detailBookmark">❤️ Bookmark</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="../lib/themeManager.js"></script>
+  <script src="../lib/dataService.js"></script>
+  <script src="../lib/storageManager.js"></script>
+  <script src="../lib/similarityEngine.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

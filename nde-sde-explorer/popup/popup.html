@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDE/SDE Explorer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1 class="logo">✦ NDE/SDE Explorer</h1>
+      <button id="themeToggle" class="btn-icon" aria-label="Toggle theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </header>
+
+    <div class="search-wrapper">
+      <input
+        type="text"
+        id="quickSearch"
+        placeholder="Search experiences..."
+        autocomplete="off"
+      />
+      <button id="searchBtn" class="btn-primary">Search</button>
+    </div>
+
+    <div class="filter-chips">
+      <button class="chip active" data-type="all">All</button>
+      <button class="chip" data-type="nde">NDE</button>
+      <button class="chip" data-type="sde">SDE</button>
+    </div>
+
+    <div id="quickResults" class="results-container">
+      <p class="placeholder-text">Search for NDE or SDE experiences above.</p>
+    </div>
+
+    <footer class="popup-footer">
+      <button id="openSidePanel" class="btn-secondary">
+        Open Full Explorer ↗
+      </button>
+    </footer>
+  </div>
+
+  <script src="../lib/themeManager.js"></script>
+  <script src="../lib/dataService.js"></script>
+  <script src="../lib/storageManager.js"></script>
+  <script src="../lib/similarityEngine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
